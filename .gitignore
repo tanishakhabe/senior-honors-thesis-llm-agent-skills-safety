@@ -49,14 +49,23 @@ slurm-*.out
 slurm-*.err
 
 # Raw data is local by default; exceptions require explicit storage/sharing approval
+
+# Ignore dataset contents by default
 /data/**
+
+# Track documentation and manifest
 !/data/README.md
-!/data/benign/
-!/data/benign/.gitkeep
-!/data/malicious/
-!/data/malicious/.gitkeep
-raw/
-suspicious/
+!/data/manifest.json
+
+# Track skill metadata, not raw skill files
+!/data/skills/
+!/data/skills/*/
+!/data/skills/*/metadata.json
+
+# Track reviewed task definitions
+!/data/tasks/
+!/data/tasks/tasks.jsonl
+
 
 # Credentials and secrets
 .env
@@ -78,3 +87,4 @@ secrets/
 
 # Generated activation tensors
 experiments/orchard-pilot-20261103/results/**/*.pt
+
